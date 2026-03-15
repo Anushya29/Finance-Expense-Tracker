@@ -1,0 +1,47 @@
+@auth = http://localhost:8083/auth
+POST {{auth}}/signin
+Content-Type: application/json
+
+{
+    "username":"user05",
+    "password":"mypassword12"
+}
+###
+POST {{auth}}/signup
+Content-Type: application/json
+
+{
+    "username":"user05",
+    "password":"mypassword12"
+}
+###
+@exp = http://localhost:8083/expense
+PATCH {{exp}}/register/686938e67a3e87a6f56bbed7
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4NmExNWNhOGI3ZDRiNTcyZjYyYzVkMyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzczNTgyNDY5LCJleHAiOjE3NzM1ODYwNjl9.URy9WFbODNnmLDx3uSohitZ7y5WlLUsqk9SGALxD02U
+Content-Type: application/json
+
+{
+    "category":"bills",
+    "amount":2000,
+    "note":"network billing",
+    "paymentMethod":"Card"
+}
+###
+DELETE {{exp}}/cancel/69b6b98951acd502fd4f9249
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4NmEwM2E5MDZmM2ZjZjg4NmY5N2FlNSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzczNTgyNzkxLCJleHAiOjE3NzM1ODYzOTF9.kCGOMfd6B6sM1qQiZzNefrERfhL2TYxE9OrulG5rAdE
+###
+GET {{exp}}/view
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4NmExNWNhOGI3ZDRiNTcyZjYyYzVkMyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzczNTgyNDY5LCJleHAiOjE3NzM1ODYwNjl9.URy9WFbODNnmLDx3uSohitZ7y5WlLUsqk9SGALxD02U
+###
+POST {{exp}}/add
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4NmExNWNhOGI3ZDRiNTcyZjYyYzVkMyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzczNTgyNDY5LCJleHAiOjE3NzM1ODYwNjl9.URy9WFbODNnmLDx3uSohitZ7y5WlLUsqk9SGALxD02U
+Content-Type: application/json
+
+{
+    "userId":"user05",
+    "category":"tablet",
+    "amount":500,
+    "note":"fever",
+    "date":"2025-07-05",
+    "paymentMethod":"cash"
+}
